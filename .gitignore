@@ -1,0 +1,32 @@
+# 虛擬環境
+venv/
+.venv/
+
+# Python 快取
+__pycache__/
+*.pyc
+*.pyo
+
+# 環境變數（含機密，不納入版控）
+.env
+!.env.example
+
+# 資料庫
+*.db
+*.sqlite3
+
+# 日誌
+logs/
+*.log
+
+# 編輯器
+.vscode/
+.idea/
+*.swp
+
+# 系統
+.DS_Store
+Thumbs.db
+
+# 暫存查詢腳本
+query_views.py

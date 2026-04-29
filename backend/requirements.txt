@@ -1,0 +1,23 @@
+# 核心框架
+fastapi-user-auth>=0.7.3
+fastapi-amis-admin==0.7.3
+casbin==1.43.0
+
+# FastAPI 必須鎖 0.115.x（0.116+ 與 fastapi-amis-admin 0.7.3 不相容）
+fastapi==0.115.12
+
+# ASGI 伺服器
+uvicorn[standard]
+
+# SQL Server 連線
+pyodbc
+aioodbc
+
+# 環境變數
+python-dotenv
+
+# 模板引擎（fastapi-amis-admin 依賴）
+jinja2
+
+# Pydantic 設定
+pydantic-settings
