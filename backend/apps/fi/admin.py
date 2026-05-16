@@ -14,6 +14,12 @@ class ReadOnlyAdmin(admin.ModelAdmin):
         return False
     async def has_delete_permission(self, request: Request, item_id: List[str] = None, **kwargs) -> bool:
         return False
+    async def get_read_form(self, request: Request):
+        form = await super().get_read_form(request)
+        # AMIS $variable syntax only works for ASCII names.
+        # Chinese pk_name requires explicit ${...} braces so AMIS resolves the value correctly.
+        form.initApi = f"get:{self.router_path}/item/${{{self.pk_name}}}"
+        return form
 
 # ── gemio view：科目餘額表 ─────────────────────────────────────
 class 科目餘額(SQLModel, table=True):
@@ -42,13 +48,13 @@ class 應收明細(SQLModel, table=True):
 class 科目餘額Admin(ReadOnlyAdmin):
     page_schema = PageSchema(label="科目餘額表", icon="fa fa-book")
     model = 科目餘額
-    pk_name = ""
+    pk_name = "會計科目"
     ordering = [科目餘額.會計科目]
 
 class 應收明細Admin(ReadOnlyAdmin):
     page_schema = PageSchema(label="應收明細表", icon="fa fa-file-invoice-dollar")
     model = 應收明細
-    pk_name = ""
+    pk_name = "收款編號"
     ordering = [應收明細.收款編號]
 
 class FIAdminGroup(admin.AdminApp):

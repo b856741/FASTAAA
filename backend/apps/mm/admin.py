@@ -40,14 +40,18 @@ class 進貨明細(SQLModel, table=True):
 class 採購明細Admin(ReadOnlyAdmin):
     page_schema = PageSchema(label="採購明細表", icon="fa fa-shopping-cart")
     model = 採購明細
-    pk_name = ""
+    pk_name = "採購編號"
     ordering = [採購明細.採購編號]
+    async def has_read_permission(self, request: Request, item_id: List[str] = None, **kwargs) -> bool:
+        return False  # 複合PK，停用 detail view
 
 class 進貨明細Admin(ReadOnlyAdmin):
     page_schema = PageSchema(label="進貨明細表", icon="fa fa-truck")
     model = 進貨明細
-    pk_name = ""
+    pk_name = "採購編號"
     ordering = [進貨明細.採購編號]
+    async def has_read_permission(self, request: Request, item_id: List[str] = None, **kwargs) -> bool:
+        return False  # 複合PK，停用 detail view
 
 class MMAdminGroup(admin.AdminApp):
     page_schema = PageSchema(label="物料管理 MM", icon="fa fa-cubes")
